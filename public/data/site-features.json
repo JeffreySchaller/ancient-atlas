@@ -177,7 +177,8 @@
     "routes"
   ],
   "Sanctuary of Pietrabbondante": [
-    "gathering"
+    "gathering",
+    "polygonal"
   ],
   "Machu Picchu": [
     "polygonal"
@@ -285,6 +286,15 @@
     "polygonal"
   ],
   "Montecassino Polygonal Walls (Casinum)": [
+    "polygonal"
+  ],
+  "Venafro Polygonal Terraces": [
+    "polygonal"
+  ],
+  "Trebula Balliensis": [
+    "polygonal"
+  ],
+  "San Pietro di Cantoni (Sepino)": [
     "polygonal"
   ]
 }

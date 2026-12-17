@@ -8697,6 +8697,9 @@
         "label": "Stone Riddles clip (members-only)",
         "url": "https://www.youtube.com/shorts/UohI7ADxO2k"
       }
+    ],
+    "criteria": [
+      "polygonal"
     ]
   },
   {
@@ -8720,6 +8723,9 @@
         "label": "Stone Riddles clip (members-only)",
         "url": "https://www.youtube.com/shorts/MZ41nTLtLis"
       }
+    ],
+    "criteria": [
+      "polygonal"
     ]
   },
   {
@@ -9246,6 +9252,73 @@
       {
         "label": "Megalithic Minutiae, roadside photographs and coordinates",
         "url": "https://megalithicminutiae.com/cassino/"
+      }
+    ]
+  },
+  {
+    "n": "Venafro Polygonal Terraces",
+    "lat": 41.484,
+    "lng": 14.0307,
+    "cat": "megalithic",
+    "region": "Europe",
+    "tier": 3,
+    "desc": "Large limestone blocks support terraces among the olive groves above Venafro in Molise. The walls follow the hillside below the ruins of Madonna della Libera. Archaeologists have proposed a Roman villa or a sanctuary here. A cistern survives upslope.",
+    "sources": [
+      {
+        "label": "Regional Olive Park of Venafro",
+        "url": "https://www.parcodellolivodivenafro.eu/punti-di-interesse/punto-2"
+      },
+      {
+        "label": "Megalithic Minutiae, terrace photographs and coordinates",
+        "url": "https://megalithicminutiae.com/venafro/"
+      }
+    ],
+    "criteria": [
+      "polygonal"
+    ]
+  },
+  {
+    "n": "San Pietro di Cantoni (Sepino)",
+    "lat": 41.431,
+    "lng": 14.6011,
+    "cat": "temple",
+    "region": "Europe",
+    "tier": 3,
+    "desc": "Polygonal walls enclose a roughly triangular terrace on the slope between Terravecchia and the Roman town of Saepinum. A temple stood on this level ground. Builders later incorporated part of it into a church, adding an apse and dividing the interior into three aisles.",
+    "sources": [
+      {
+        "label": "University of Perugia, excavation summary",
+        "url": "https://www.archeomedia.net/wp-content/uploads/2014/05/Scavi_2014_UniPG_rid.pdf#page=10"
+      },
+      {
+        "label": "Pro Sepino, sanctuary history",
+        "url": "https://www.sepino.net/turismo/c38-pacchetti-turistici-itinerari-a-sepino-ed-in-molise/il-santuario-italico-di-spietro-di-cantoni/"
+      },
+      {
+        "label": "Ruggieri and Napolitano, temple survey",
+        "url": "https://www.righel40.altervista.org/Cantoni/cantoni.htm"
+      }
+    ],
+    "criteria": [
+      "polygonal"
+    ]
+  },
+  {
+    "n": "Saepinum (Altilia)",
+    "lat": 41.43443,
+    "lng": 14.61752,
+    "cat": "city",
+    "region": "Europe",
+    "tier": 3,
+    "desc": "At Altilia, near modern Sepino in Molise, the streets of Roman Saepinum meet beside the forum. The theatre preserves a second chapter of the town’s history. Later houses follow the curve of the ancient seating.",
+    "sources": [
+      {
+        "label": "Italian Ministry of Culture, Saepinum",
+        "url": "https://museimolise.cultura.gov.it/en/luoghi/excavations-of-saepinum-and-museum-of-the-city-and-territory/"
+      },
+      {
+        "label": "Saepinum theatre location",
+        "url": "https://mapcarta.com/N12117134790"
       }
     ]
   }

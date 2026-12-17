@@ -561,6 +561,13 @@
       "cr": "ancientatlas",
       "added": "2026-11-18",
       "published": "2026-10-25"
+    },
+    {
+      "id": "1DfjJwSh144",
+      "title": "Exploring Sacsayhuaman with Yousef Awyan!",
+      "cr": "unchartedx",
+      "published": "2026-02-07",
+      "added": "2026-12-17"
     }
   ],
   "Ollantaytambo": [
@@ -635,6 +642,22 @@
       "title": "Deep Dive Ollantaytambo, Part 2",
       "cr": "sorcerersofstone",
       "added": "2026-07-09"
+    },
+    {
+      "id": "HqBhuw0nqpw",
+      "title": "Who Built Peru's Ollantaytambo? The Pre-Inca Megaliths Made for the Solstice | Megalithomania",
+      "cr": "megalithomania",
+      "published": "2026-12-16",
+      "polygonalStart": 346,
+      "added": "2026-12-17"
+    },
+    {
+      "id": "m7ncelxzxJc",
+      "title": "HOW were 80 ton granite blocks moved 10km in the Andes?",
+      "cr": "unchartedx",
+      "published": "2026-01-30",
+      "t": 60,
+      "added": "2026-12-17"
     }
   ],
   "Puma Punku": [
@@ -1139,6 +1162,20 @@
       "cr": "brienf",
       "added": "2026-06-09",
       "published": "2023-08-22"
+    },
+    {
+      "id": "PImCBBnryt0",
+      "title": "The Easter Island Nobody Sees: Hidden Moai, Megaliths & Ancient Roads - Cassie Coppersmith",
+      "cr": "secretsinstone",
+      "published": "2026-10-14",
+      "added": "2026-12-17"
+    },
+    {
+      "id": "tLRnLSjYFbE",
+      "title": "Easter Island: Older Than We Think? - Cassie Coppersmith",
+      "cr": "secretsinstone",
+      "published": "2026-09-11",
+      "added": "2026-12-17"
     }
   ],
   "Teotihuacán": [
@@ -2045,6 +2082,13 @@
       "cr": "praveenmohan",
       "added": "2026-06-09",
       "published": "2025-03-20"
+    },
+    {
+      "id": "-1ZbXUD6mz4",
+      "title": "Hampi, India: Ancient Temples, Megaliths & Lost Technology - Cassie Coppersmith",
+      "cr": "secretsinstone",
+      "published": "2026-12-11",
+      "added": "2026-12-17"
     }
   ],
   "Sillustani": [
@@ -3191,6 +3235,14 @@
       "id": "qvAx5N_4MZE",
       "title": "What is common between the Stepped Pyramid and Abu Rawash?",
       "cr": "botsop"
+    },
+    {
+      "id": "H3uLAnqxKNk",
+      "title": "Evidence for Ancient Machining at Abu Rawash!",
+      "cr": "unchartedx",
+      "published": "2026-07-09",
+      "t": 445,
+      "added": "2026-12-17"
     }
   ],
   "Abu Ghorab": [
@@ -5981,6 +6033,13 @@
       "cr": "unchartedx",
       "added": "2026-06-09",
       "published": "2023-09-14"
+    },
+    {
+      "id": "clKFmYYo5ck",
+      "title": "Inside the Sphinx Temple: Details You Can’t See from Outside",
+      "cr": "megalithomania",
+      "published": "2026-10-03",
+      "added": "2026-12-17"
     }
   ],
   "Khafre Valley Temple": [
@@ -5990,6 +6049,14 @@
       "cr": "unchartedx",
       "added": "2026-06-09",
       "published": "2020-08-22"
+    },
+    {
+      "id": "BOBZatWU-c8",
+      "title": "Smoking Gun Evidence for Ancient, Machined Stone! The Granite Cornice blocks on the Giza Plateau.",
+      "cr": "unchartedx",
+      "published": "2026-10-09",
+      "t": 2803,
+      "added": "2026-12-17"
     }
   ],
   "Temple of Bastet (Bubastis)": [
@@ -6196,6 +6263,13 @@
       "cr": "brienf",
       "added": "2026-06-09",
       "published": "2023-04-08"
+    },
+    {
+      "id": "Ljwki4gA744",
+      "title": "Exploring The Ancient Sea Port Of Byblos In Lebanon",
+      "cr": "brienf",
+      "published": "2026-04-12",
+      "added": "2026-12-17"
     }
   ],
   "Amarna (Akhetaten)": [
@@ -7691,6 +7765,13 @@
       "cr": "arxproject",
       "added": "2026-09-17",
       "published": "2021-10-27"
+    },
+    {
+      "id": "HF2KAWsxpuE",
+      "title": "Who Carved Mexico's Puma Punku Megaliths? | Megalithomania",
+      "cr": "megalithomania",
+      "published": "2026-11-23",
+      "added": "2026-12-17"
     }
   ],
   "Teotitlán del Valle": [
@@ -8499,6 +8580,64 @@
       "added": "2026-12-17",
       "published": "2026-12-10",
       "polygonalStart": 140
+    }
+  ],
+  "Venafro Polygonal Terraces": [
+    {
+      "id": "xOAAYRC5lRo",
+      "title": "A Hidden Polygonal Wall at Venafro",
+      "cr": "stoneriddles",
+      "published": "2026-12-03",
+      "polygonalStart": 40,
+      "added": "2026-12-17"
+    }
+  ],
+  "Sanctuary of Pietrabbondante": [
+    {
+      "id": "6Tv0CmmyAKg",
+      "title": "Pietrabbondante",
+      "cr": "stoneriddles",
+      "published": "2026-11-26",
+      "polygonalStart": 57,
+      "added": "2026-12-17"
+    }
+  ],
+  "Trebula Balliensis": [
+    {
+      "id": "CuuSxBzWcqs",
+      "title": "A Majestic Gate at Trebula Baliensis",
+      "cr": "stoneriddles",
+      "published": "2026-10-29",
+      "polygonalStart": 90,
+      "added": "2026-12-17"
+    }
+  ],
+  "San Pietro di Cantoni (Sepino)": [
+    {
+      "id": "HgcHeuY2tTc",
+      "title": "An Italic Sanctuary in Sepino",
+      "cr": "stoneriddles",
+      "published": "2026-11-19",
+      "polygonalStart": 56,
+      "added": "2026-12-17"
+    }
+  ],
+  "Saepinum (Altilia)": [
+    {
+      "id": "t0S2pUAzvn0",
+      "title": "The Roman City of Saepinum",
+      "cr": "stoneriddles",
+      "published": "2026-11-12",
+      "added": "2026-12-17"
+    }
+  ],
+  "Callanish Stones": [
+    {
+      "id": "XytXe9beQNk",
+      "title": "Who Really Built This Unique Megalithic Monument? | Megalithomania",
+      "cr": "megalithomania",
+      "published": "2026-09-10",
+      "added": "2026-12-17"
     }
   ]
 }
