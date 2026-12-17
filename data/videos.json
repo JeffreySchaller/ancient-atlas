@@ -8490,5 +8490,15 @@
       "added": "2026-11-15",
       "published": "2026-04-26"
     }
+  ],
+  "Montecassino Polygonal Walls (Casinum)": [
+    {
+      "id": "Cw4MT3YafUI",
+      "title": "Massive Blocks at the Wall of Montecassino",
+      "cr": "stoneriddles",
+      "added": "2026-12-17",
+      "published": "2026-12-10",
+      "polygonalStart": 140
+    }
   ]
 }
