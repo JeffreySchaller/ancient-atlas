@@ -28,14 +28,24 @@
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(script);
+    document.dispatchEvent(new Event('atlas-analytics-started'));
   }
-  // Called only with names from the Atlas catalog or valid YouTube video IDs.
+  // Accept Atlas catalog names, video IDs and the two known Editions placements.
   window.atlasAnalytics = (event, value) => {
     if (!started || consent !== 'granted') return;
     if (event === 'atlas_site_view' && typeof value === 'string') {
       gtag('event', event, { send_to: id, site_name: value.slice(0, 100) });
     } else if (event === 'atlas_video_open' && /^[A-Za-z0-9_-]{11}$/.test(value)) {
       gtag('event', event, { send_to: id, video_id: value });
+    } else if ((event === 'view_promotion' || event === 'select_promotion') &&
+               (value === 'atlas_desktop' || value === 'atlas_mobile')) {
+      const promotion = { promotion_id: 'winter_mug', promotion_name: 'Mammoth Portrait Mug', creative_slot: value };
+      gtag('event', event, {
+        send_to: id,
+        ...promotion,
+        items: [{ item_id: 'the-mammoth-portrait-mug', item_name: promotion.promotion_name, ...promotion }]
+      });
+      return true;
     }
   };
   const style = document.createElement('style');
@@ -49,7 +59,7 @@
   panel.id = 'atlas-analytics-panel';
   panel.hidden = true;
   panel.setAttribute('aria-label', 'Analytics preferences');
-  panel.innerHTML = '<p><strong>Help us understand how people explore the Atlas.</strong> May we use Google Analytics cookies to measure visits, site exploration, and video clicks? If you allow this, that activity is shared with Google and reports are linked to our Google Ads account. Personalized advertising is off. GoatCounter continues to provide separate visitor statistics. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this information</a>. You can change your choice in Analytics preferences.</p><div><button type="button" data-choice="granted">Allow analytics</button><button type="button" data-choice="denied">No thanks</button></div>';
+  panel.innerHTML = '<p><strong>Help us understand how people explore the Atlas.</strong> May we use Google Analytics cookies to measure visits, site exploration, video clicks, and views and clicks on Editions offers? If you allow this, that activity is shared with Google and reports are linked to our Google Ads account. Personalized advertising is off. GoatCounter continues to provide separate visitor statistics. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this information</a>. You can change your choice in Analytics preferences.</p><div><button type="button" data-choice="granted">Allow analytics</button><button type="button" data-choice="denied">No thanks</button></div>';
   if (blocked) {
     panel.querySelector('p').textContent = 'Your browser’s Global Privacy Control is enabled, so Google Analytics is off. GoatCounter continues to provide separate visitor statistics.';
     panel.querySelector('[data-choice="granted"]').hidden = true;
