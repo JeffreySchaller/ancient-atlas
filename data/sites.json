@@ -9123,6 +9123,15 @@
     "desc": "An Indigenous earthwork in Acre, Brazil. The airborne LiDAR survey shows a circular ditch and faint lines leading outward."
   },
   {
+    "n": "Cahokia Mounds",
+    "lat": 38.6602,
+    "lng": -90.0623,
+    "cat": "city",
+    "region": "North America",
+    "tier": 1,
+    "desc": "A major Mississippian city in present-day Illinois. Explore the terraces of Monks Mound and the smaller earthworks around the Grand Plaza."
+  },
+  {
     "n": "Hatun Rumiyoc (Twelve-Angled Stone)",
     "lat": -13.51596106,
     "lng": -71.97630663,
@@ -9215,6 +9224,28 @@
       {
         "label": "Wikimedia Commons, geolocated Shuri Castle photograph",
         "url": "https://commons.wikimedia.org/wiki/File:Naha_Shuri_Castle50s3s4500.jpg"
+      }
+    ]
+  },
+  {
+    "n": "Montecassino Polygonal Walls (Casinum)",
+    "lat": 41.4895,
+    "lng": 13.8116,
+    "cat": "megalithic",
+    "region": "Europe",
+    "tier": 2,
+    "criteria": [
+      "polygonal"
+    ],
+    "desc": "The walls of ancient Casinum climbed from the town to the acropolis on Montecassino. Beside the road just below the abbey, many-sided blocks sit alongside squarer stones and later repairs. At 2:20 in the Stone Riddles walkthrough, Deborah stands beside one of the largest blocks for scale.",
+    "sources": [
+      {
+        "label": "Treccani, the acropolis of Casinum",
+        "url": "https://www.treccani.it/enciclopedia/l-italia-preromana-i-siti-laziali-cassino_%28Il-Mondo-dell%27Archeologia%29/"
+      },
+      {
+        "label": "Megalithic Minutiae, roadside photographs and coordinates",
+        "url": "https://megalithicminutiae.com/cassino/"
       }
     ]
   }
