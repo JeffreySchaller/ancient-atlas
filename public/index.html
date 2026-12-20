@@ -2161,6 +2161,8 @@ body.present #broadcast-controls{
 <script data-goatcounter="https://ancientatlas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="/assets/js/analytics.js"></script>
 <script defer src="/assets/js/winter-mug.js"></script>
+<link rel="stylesheet" href="/assets/meditation-day.css">
+<script defer src="/assets/js/meditation-day.js"></script>
 <link rel="stylesheet" href="/assets/site-photos.css">
 <script src="/assets/js/site-photos.js"></script>
 <link rel="stylesheet" href="/assets/atlas-player.css"><script defer src="/assets/js/atlas-player.js"></script><link rel="stylesheet" href="/assets/atlas-features.css?v=3">
@@ -2226,6 +2228,14 @@ body.present #broadcast-controls{
      nobody can guess. Everyone already knows how a map works.
      Shown once. Dismissable four ways. Numbers come from the data.
      ============================================================ -->
+<template id="meditation-day">
+  <a class="meditation-invite" href="/meditations/">
+    <span class="meditation-date">World Meditation Day · Dec 21</span>
+    <span class="meditation-title">A moment to <em>yourself</em></span>
+    <span class="meditation-watch">Watch the films <span aria-hidden="true">→</span></span>
+  </a>
+</template>
+
 <div id="welcome" hidden>
   <div class="wc-scrim" onclick="closeWelcome()"></div>
   <div class="wc-card" role="dialog" aria-modal="true" aria-labelledby="wc-title">
@@ -2344,6 +2354,7 @@ body.present #broadcast-controls{
       <div class="atlas-creator-links">
         <a href="/creators/#field-visits">New creator field visits →</a>
         <a href="/creators/ancient-atlas">Ancient Atlas films →</a>
+        <a href="/meditations/">Meditations →</a>
       </div>
       <div id="creator-mini-list"></div>
       <a href="/photos/" style="display:block;margin:14px 0 22px;color:var(--champagne);font-size:12px;text-decoration:none">Explore site photographs →</a>
@@ -2524,6 +2535,7 @@ body.present #broadcast-controls{
   <div class="atlas-creator-links">
     <a href="/creators/#field-visits">New creator field visits →</a>
     <a href="/creators/ancient-atlas">Ancient Atlas films →</a>
+    <a href="/meditations/">Meditations →</a>
   </div>
   <section class="atlas-explore" aria-label="Explore the Atlas">
     <h2>Explore</h2>
