@@ -1329,202 +1329,113 @@ body.present #broadcast-controls{
     overflow-x:hidden;
     z-index:100;
     -webkit-overflow-scrolling:touch;
-  }
-
-  /* ===== HERO BLOCK ===== */
-  .mf-hero{
-    padding:28px 20px 24px;
-    background:radial-gradient(ellipse at top,rgba(201,168,76,.06) 0%,transparent 60%),linear-gradient(180deg,rgba(13,13,18,1) 0%,rgba(8,8,12,.98) 100%);
-    border-bottom:1px solid rgba(42,42,53,.35);
-    position:relative;
-    overflow:hidden;
+    --mf-bar:calc(60px + env(safe-area-inset-top,0px));
+    scroll-padding-top:var(--mf-bar);
+    padding-bottom:env(safe-area-inset-bottom,0px);
   }
   .mf-hero-brand{
     display:flex;
+    position:sticky;
+    top:0;
+    z-index:20;
+    height:var(--mf-bar);
+    padding:env(safe-area-inset-top,0px) 16px 0;
     align-items:center;
-    gap:10px;
-    margin-bottom:24px;
-    opacity:0;
-    animation:mfReveal .5s ease-out .1s forwards;
+    justify-content:space-between;
+    background:#101015fa;
+    border-bottom:1px solid #d1af6626;
   }
-  .mf-hero-icon{width:28px;height:28px;line-height:0;display:inline-flex;align-items:center;justify-content:center}
+  .mf-home,.mf-shop,.mf-actions button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:44px;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .mf-home{background:none;border:0;color:var(--ivory);font:600 clamp(17px,5vw,21px)/1 var(--font-serif);padding:0}
+  .mf-hero-icon{width:28px;height:28px}
   .mf-hero-icon svg{width:100%;height:100%;display:block}
-  .mf-hero-brandname{
-    font-family:'Fraunces',Georgia,serif;
-    font-variation-settings:"opsz" 24;
-    font-size:17px;
-    font-weight:600;
-    color:var(--ivory);
-    letter-spacing:-.005em;
+  .mf-shop{
+    border:1px solid #d6ad5959;
+    border-radius:24px;
+    padding:0 14px;
+    background:linear-gradient(105deg,#30291c,#211e1a);
+    font:600 13px/1.2 var(--font-sans);
+    color:#f4d49b;
+    text-decoration:none;
   }
-
-  /* The "wow moment" — big number */
-  .mf-hero-stat{
+  .mf-shop:active{background:#443825}
+  #mobile-feed :is(a,button,summary):focus-visible{outline:2px solid #f7ce86;outline-offset:2px}
+  #mobile-feed>.meditation-invite{margin:16px auto 0;width:min(100% - 32px,540px)}
+  .mf-hero{
+    margin:0 auto;
+    max-width:572px;
+    padding:24px 16px 2px;
     text-align:center;
-    padding:12px 0 18px;
-    opacity:0;
-    animation:mfReveal .6s ease-out .3s forwards;
+    background:radial-gradient(ellipse at 50% 45%,#cca3580e,transparent 72%);
   }
-  .mf-hero-bignum{
-    font-family:'Fraunces',serif;
-    font-size:84px;
-    font-weight:700;
-    line-height:.95;
-    color:var(--ivory);
-    letter-spacing:-.03em;
-    background:linear-gradient(180deg,var(--ivory) 0%,var(--champagne) 100%);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    background-clip:text;
-    text-shadow:0 0 60px rgba(201,168,76,.15);
-    font-variant-numeric:tabular-nums;
-  }
-  .mf-hero-bigcaption{
-    font-family:var(--font-mono);
-    font-size:11px;
-    color:var(--mist);
-    text-transform:uppercase;
-    letter-spacing:.22em;
-    margin-top:10px;
-  }
-  .mf-hero-divider{
-    height:1px;
-    margin:0 auto 18px;
-    width:50px;
-    background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent);
-    opacity:0;
-    animation:mfReveal .4s ease-out .9s forwards;
-  }
-
-  /* Supporting four-up stat grid */
-  .mf-hero-substats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:10px;
-    margin-bottom:24px;
-    opacity:0;
-    animation:mfReveal .5s ease-out 1.0s forwards;
-  }
-  .mf-substat{
-    text-align:center;
-    padding:8px 4px;
-    background:rgba(22,22,29,.45);
-    border:1px solid rgba(42,42,53,.35);
-    border-radius:9px;
-  }
-  .mf-substat strong{
-    display:block;
-    font-family:'Fraunces',serif;
-    font-size:22px;
-    font-weight:600;
-    color:var(--champagne);
-    line-height:1;
-    font-variant-numeric:tabular-nums;
-    margin-bottom:4px;
-  }
-  .mf-substat span{
-    font-family:var(--font-mono);
-    font-size:9px;
-    color:var(--mist);
-    text-transform:uppercase;
-    letter-spacing:.08em;
-  }
-
-  /* Static world map — scatterplot of all sites */
+  .mf-hero-stat{font:400 clamp(31px,8.5vw,42px)/1.12 var(--font-serif);letter-spacing:-.035em;color:var(--ivory)}
+  .mf-hero-stat strong{color:#f2d396;font-weight:500;font-variant-numeric:tabular-nums}
+  .mf-hero-substats{margin:9px 0 0;color:#c2bec0;font:400 13px/1.45 var(--font-sans);text-wrap:balance}
   .mf-hero-map{
+    display:block;
     position:relative;
-    margin:0 -8px 22px;
-    padding:14px;
-    background:radial-gradient(ellipse at center,rgba(22,22,29,.6) 0%,rgba(13,13,18,.3) 100%);
-    border-radius:12px;
-    border:1px solid rgba(42,42,53,.3);
-    opacity:0;
-    animation:mfReveal .6s ease-out 1.3s forwards;
+    cursor:pointer;
+    width:100%;
+    margin:8px 0 12px;
+    padding:0;
+    border:0;
+    background:radial-gradient(ellipse,#202229 0%,#14151a66 60%,transparent 74%);
+    touch-action:manipulation;
   }
-  .mf-hero-map svg{width:100%;height:auto;display:block}
-  .mf-hero-map .site-dot{
-    fill:var(--champagne);
-    opacity:0;
-    animation:dotAppear .5s ease-out forwards;
+  .mf-hero-map svg{width:100%;height:auto;max-height:215px;display:block}
+  .mf-hero-map .site-dot{fill:var(--champagne)}
+  .mf-hero-map .site-dot.tier-1{fill:#fff6df;filter:drop-shadow(0 0 3px #ffdc95aa)}
+  .mf-hero-map .site-dot.tier-2{fill:#edc677}
+  .mf-hero-map .site-dot.tier-3{fill:#cda959aa}
+  @media(prefers-reduced-motion:no-preference){
+    .mf-hero-map svg{animation:mfLight .55s ease-out}
+    @keyframes mfLight{from{opacity:.25}to{opacity:1}}
   }
-  .mf-hero-map .site-dot.tier-1{fill:#F0EEE9;filter:drop-shadow(0 0 3px rgba(240,238,233,.7))}
-  .mf-hero-map .site-dot.tier-2{fill:var(--champagne);filter:drop-shadow(0 0 2px rgba(201,168,76,.5))}
-  .mf-hero-map .site-dot.tier-3{fill:rgba(201,168,76,.65)}
-  @keyframes dotAppear{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-  .mf-hero-maplabel{
-    font-family:var(--font-mono);
-    font-size:9.5px;
-    color:var(--mist);
-    text-transform:uppercase;
-    letter-spacing:.14em;
-    text-align:center;
-    margin-top:10px;
+  .mf-actions{display:flex;gap:10px}
+  .mf-actions button{
+    flex:1;
+    border-radius:11px;
+    color:#f8edd8;
+    background:#1e1e24;
+    border:1px solid #ffffff29;
+    font:600 14px/1.2 var(--font-sans);
+    padding:10px 4px;
+    min-height:48px;
   }
+  .mf-actions button:active{transform:translateY(1px)}
+  .mf-actions .mf-map-open{background:#f1d19a;color:#221911;border-color:#efd29b}
+  .mf-actions svg,.mf-shop svg{flex:none}
+  @media(max-width:359px){
+    .mf-hero-brand{padding-inline:12px}
+    .mf-shop{padding-inline:10px;font-size:12px}
+    .mf-home,.mf-shop,.mf-actions button{gap:5px}
+    .mf-actions button{font-size:13px}
+    .mf-hero-substats{font-size:12px}
+  }
+  #mobile-feed #atlas-map-tools.amt-in-feed{z-index:1}
+  body.watch-map .zoom-hint{
+    display:block;
+    bottom:max(52px,calc(40px + env(safe-area-inset-bottom,0px)));
+    width:min(90vw,370px);
+    padding:12px 44px 12px 16px;
+    line-height:1.45;
+    border-radius:14px;
+  }
+  body.watch-map .zoom-hint .zh-close{position:absolute;right:0;top:0;display:grid;place-items:center;width:44px;height:100%;opacity:1}
+  .mf-site-section{scroll-margin-top:64px}
 
-  #rotate-hint{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:18px;
-    padding:10px 12px;
-    background:linear-gradient(135deg,rgba(201,168,76,.13),rgba(201,168,76,.04));
-    border:1px solid rgba(201,168,76,.3);
-    border-radius:10px;
-    font-size:12px;
-    color:var(--cloud);
-    line-height:1.35;
-    opacity:0;
-    animation:mfReveal .5s ease-out 1.6s forwards;
-  }
-  #rotate-hint svg{width:18px;height:18px;color:var(--champagne);flex-shrink:0;animation:rotateHint 2.4s ease-in-out infinite}
-  @keyframes rotateHint{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
-  #rotate-hint span{flex:1}
-  .rh-close{background:transparent;border:none;color:var(--mist);font-size:18px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:6px}
-  .rh-close:hover{background:rgba(201,168,76,.1);color:var(--champagne)}
-
-  /* Desktop-hint: softer than rotate-hint — sets expectation without scolding */
-  #desktop-hint{
-    display:flex;align-items:center;gap:10px;
-    margin-bottom:14px;
-    padding:10px 12px;
-    background:rgba(13,13,18,.5);
-    border:1px solid rgba(201,168,76,.15);
-    border-radius:10px;
-    font-size:11.5px;color:var(--cloud);
-    line-height:1.4;
-    opacity:0;
-    animation:mfReveal .5s ease-out 2s forwards;
-  }
-  #desktop-hint svg{width:18px;height:18px;color:var(--champagne);opacity:.85;flex-shrink:0}
-  #desktop-hint span{flex:1}
-  #desktop-hint strong{color:var(--ivory);font-weight:600}
-  #desktop-hint.dismissed{display:none}
-
-  .mf-hero-scrollcue{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:6px;
-    padding-top:6px;
-    opacity:0;
-    animation:mfReveal .5s ease-out 1.9s forwards,scrollBob 2s ease-in-out 2.5s infinite;
-  }
-  .mf-hero-scrollcue span{
-    font-family:var(--font-mono);
-    font-size:10px;
-    color:var(--mist);
-    text-transform:uppercase;
-    letter-spacing:.16em;
-  }
-  .mf-hero-scrollcue svg{width:18px;height:18px;color:var(--champagne)}
-  @keyframes scrollBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-
-  /* Universal reveal-up animation */
-  @keyframes mfReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
   .mf-filter-bar{
     position:sticky;
-    top:0;
+    top:var(--mf-bar);
     z-index:15;
     background:rgba(13,13,18,.97);
     backdrop-filter:blur(12px);
@@ -1534,12 +1445,13 @@ body.present #broadcast-controls{
     gap:6px;
     overflow-x:auto;
     overflow-y:hidden;
-    padding:12px 16px;
+    padding:8px 16px;
     scrollbar-width:none;
     -webkit-overflow-scrolling:touch;
   }
   .mf-filter-bar::-webkit-scrollbar{display:none}
   .mf-chip{
+    min-height:44px;
     flex-shrink:0;
     padding:6px 14px;
     border-radius:18px;
@@ -1570,6 +1482,7 @@ body.present #broadcast-controls{
     align-items:center;
     gap:5px;
     padding:5px 9px;
+    min-height:44px;
     color:var(--cloud);
     text-decoration:none;
     font-family:var(--font-mono);
@@ -1605,14 +1518,14 @@ body.present #broadcast-controls{
     color:rgba(201,168,76,.25);
     font-size:11px;
   }
-  .mf-exp-strip{display:flex;align-items:center;gap:13px;margin:16px 20px 4px;padding:14px 15px;background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(22,22,29,.62));border:1px solid rgba(232,185,96,.34);border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .mf-exp-strip{display:flex;align-items:center;gap:13px;width:min(100% - 32px,540px);margin:16px auto 0;padding:14px 15px;background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(22,22,29,.62));border:1px solid rgba(232,185,96,.34);border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .mf-exp-strip:active{background:linear-gradient(135deg,rgba(201,168,76,.20),rgba(22,22,29,.62));border-color:rgba(232,185,96,.5)}
   .mf-exp-strip .mf-exp-glyph{font-size:30px;line-height:1;color:var(--champagne);flex-shrink:0;filter:drop-shadow(0 0 10px rgba(232,185,96,.4));font-variant-emoji:text}
   .mf-exp-strip .mf-exp-t{flex:1;min-width:0}
   .mf-exp-strip .mf-exp-eb,.mf-exp-strip .mf-exp-ti,.mf-exp-strip .mf-exp-sb{display:block}
   .mf-exp-strip .mf-exp-eb{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
   .mf-exp-strip .mf-exp-ti{font-family:'Fraunces',serif;font-size:19px;color:var(--ivory);line-height:1.05;margin-top:2px}
-  .mf-exp-strip .mf-exp-sb{font-size:11.5px;color:var(--mist);margin-top:3px}
+  .mf-exp-strip .mf-exp-sb{font-size:13px;line-height:1.4;color:#bcbac4;margin-top:5px}
   .mf-exp-strip .mf-exp-ar{color:var(--amber);font-weight:700;font-size:20px;flex-shrink:0}
   .mf-chip.on{background:rgba(201,168,76,.18);border-color:rgba(201,168,76,.5);color:var(--champagne)}
 
@@ -1745,7 +1658,7 @@ body.present #broadcast-controls{
   /* Children must NOT capture pointer events — taps belong to the button */
   .mf-vcard *{pointer-events:none}
   /* Filter chips + dismiss buttons also get fast-tap treatment */
-  .mf-chip,.rh-close{-webkit-tap-highlight-color:rgba(201,168,76,.25);touch-action:manipulation}
+  .mf-chip{-webkit-tap-highlight-color:rgba(201,168,76,.25);touch-action:manipulation}
   .mf-vthumb{
     height:200px;
     background-size:cover;
@@ -2041,7 +1954,7 @@ body.present #broadcast-controls{
 .cr-vdate{font-family:var(--font-mono),"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--mist,#8A8A9A);margin-top:3px;text-transform:uppercase;font-weight:500}.cr-vcard:hover .cr-vdate{color:var(--cloud,#C5C5D0)}.cr-recent-divider{margin:24px 0 16px;padding:10px 14px;border-top:1px solid rgba(201,168,76,.18);font-family:var(--font-mono),"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--champagne,#C9A84C);opacity:.85;font-weight:600}
 .unit-toggle.unit-attention{animation:unitPulse 1.2s ease-out 2;box-shadow:0 0 0 0 rgba(201,168,76,.55)}@keyframes unitPulse{0%{box-shadow:0 0 0 0 rgba(201,168,76,.55)}60%{box-shadow:0 0 0 12px rgba(201,168,76,0)}100%{box-shadow:0 0 0 0 rgba(201,168,76,0)}}
 .mss-vtitle:has(.journey-credit){display:block;-webkit-line-clamp:unset;overflow:visible}.journey-film .mf-vcard{width:100%}.journey-link{display:block;color:var(--champagne);font-size:12px;padding:8px 4px;min-height:36px;overflow-wrap:anywhere}.journey-credit{display:block;font-size:12px;color:var(--champagne);margin-top:6px}.journey-hint{font-size:12px;color:var(--mist);margin:12px 0}.journey-next{border-top:1px solid var(--border, #39343a);padding:18px 0;margin-top:18px}.journey-next h3{font-size:15px;margin:0 0 10px}.journey-next a{display:block;padding:10px 0;color:var(--champagne);font-size:13px}.journey-next span{color:var(--mist);font-size:11px}.journey-link:focus-visible,.journey-next a:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}
-#watch-feed-return{display:none}body.watch-map #mobile-feed{display:none!important}body.watch-map main{display:flex!important;width:100vw;height:100dvh}body.watch-map #map-wrap{display:block!important;width:100%;height:100%}body.watch-map #map{width:100%;height:100%}@media(max-width:950px){body.watch-map header,body.watch-map #sidebar,body.watch-map #detail{display:none!important}body.watch-map #watch-feed-return{display:block;position:fixed;top:12px;left:60px;z-index:3000;background:#15151c;color:#e8e4d8;padding:10px;border:1px solid #c9a84c;border-radius:6px}}
+#watch-feed-return{display:none}body.watch-map #mobile-feed{display:none!important}body.watch-map main{display:flex!important;width:100vw;height:100dvh}body.watch-map #map-wrap{display:block!important;width:100%;height:100%}body.watch-map #map{width:100%;height:100%}@media(max-width:950px){body.watch-map header,body.watch-map #sidebar,body.watch-map #detail{display:none!important}body.watch-map #watch-feed-return{display:block;position:fixed;top:12px;left:60px;min-height:44px;z-index:3000;background:#15151c;color:#e8e4d8;padding:10px;border:1px solid #c9a84c;border-radius:6px}}
 .film-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.film-action{display:inline-flex;align-items:center;padding:4px 7px;min-height:26px;border:1px solid rgba(201,168,76,.28);border-radius:5px;color:var(--champagne);font:10px/1.2 var(--font-sans);text-decoration:none}.film-action:hover{background:rgba(201,168,76,.12)}.film-action:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}.journey-film>.film-action{margin-top:4px}
 .oga-panel{padding:30px 22px 24px;position:relative;overflow:auto;color:var(--ivory)}.oga-close{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--mist);font-size:25px;cursor:pointer}.oga-location{font:10px var(--font-mono);letter-spacing:.14em;color:var(--champagne);margin:0 0 10px}.oga-panel h2{font:600 29px/1.1 var(--font-serif);margin:0 0 12px}.oga-intro{font-size:14px;line-height:1.55;color:var(--cloud);margin:0 0 22px}.oga-film{margin-bottom:22px}.oga-thumbnail{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;border:1px solid #4c4435;border-radius:10px;cursor:pointer;background:#15151c}.oga-thumbnail img{width:100%;height:100%;object-fit:cover}.oga-thumbnail span{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:white;text-shadow:0 2px 12px #000;background:#0002}.oga-film-title{font-size:15px;line-height:1.35;margin:12px 0 5px}.oga-credit{font-size:12px;color:var(--mist);margin:0 0 15px}.oga-credit a{color:var(--champagne);text-decoration:none}.oga-watch{display:block;width:100%;border:0;border-radius:8px;background:var(--champagne);color:#15151c;padding:13px;font-size:16px;font-weight:700;cursor:pointer}.oga-reassurance{font-size:11px;line-height:1.5;color:var(--mist);margin:8px 0}.oga-youtube{font-size:11px;color:var(--mist)}.oga-character{display:flex;align-items:center;gap:8px;color:var(--champagne);font-size:12px;margin:18px 0}.oga-details{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0}.oga-panel summary{cursor:pointer;font-size:13px;color:var(--cloud)}.oga-details p{font-size:13px;line-height:1.65;color:var(--mist);margin-top:12px}.oga-coords{font-family:var(--font-mono);font-size:11px!important}.oga-nearby h3{font-size:14px;margin:20px 0 9px}.oga-nearby a{display:flex;justify-content:space-between;gap:12px;padding:9px 0;color:var(--cloud);font-size:12px;text-decoration:none}.oga-nearby small{white-space:nowrap;color:var(--mist);font-size:10px}.oga-nearby details{margin-top:8px}.oga-panel button:focus-visible,.oga-panel a:focus-visible,.oga-panel summary:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
 .oga-voices{font-size:11px;line-height:1.6;color:var(--mist);margin:0 0 16px}.oga-characteristics{display:flex;flex-wrap:wrap;gap:8px 14px}.oga-characteristics .oga-character{margin:8px 0;font-size:11px}.oga-save{margin-top:12px;background:none;border:1px solid var(--champagne);color:var(--champagne);padding:7px;border-radius:5px}.oga-film+.oga-film{border-top:1px solid var(--border);padding-top:18px}.mf-site-section .oga-panel{padding:18px 0}.oga-creator-jump{background:none;border:0;border-bottom:1px solid rgba(201,168,76,.35);padding:3px 0;color:var(--champagne);font:inherit;cursor:pointer}
@@ -2119,9 +2032,9 @@ body.present #broadcast-controls{
 .patterns-map-entry{display:block;margin:12px 0;padding:12px;border:1px solid #587e79;border-radius:10px;background:linear-gradient(120deg,#203a38,#202c38);text-decoration:none;color:#f0eee9}.patterns-map-entry strong{display:block;font-size:13px}.patterns-map-entry span{display:block;margin-top:5px;font-size:11px;color:#b6d5cf}.patterns-map-entry:focus-visible{outline:2px solid #e8b960;outline-offset:3px}
 </style>
 <script data-goatcounter="https://ancientatlas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script defer src="/assets/js/analytics.js?v=alignment"></script>
-<link rel="stylesheet" href="/assets/editions/preview.css">
-<script defer src="/assets/editions/preview.js"></script>
+<script defer src="/assets/js/analytics.js?v=mobile-editions"></script>
+<link rel="stylesheet" href="/assets/editions/preview.css?v=mobile">
+<script defer src="/assets/editions/preview.js?v=mobile"></script>
 <link rel="stylesheet" href="/assets/meditation-day.css">
 <script defer src="/assets/js/meditation-day.js"></script>
 <link rel="stylesheet" href="/assets/site-photos.css">
@@ -2411,15 +2324,13 @@ body.present #broadcast-controls{
 <div id="mode-hint">Press <span style="color:var(--champagne)">P</span> for broadcast mode</div>
 
 <!-- ============================================================
-     MOBILE PORTRAIT EXPERIENCE — Hero reveal + YouTube feed
-     Shown only on screens ≤900px wide in portrait orientation.
-     Hero leads with scale (the BIG number), then funnels into
-     the video feed below. Reveal sequence animates on first paint.
+     MOBILE PORTRAIT EXPERIENCE — Map, Editions and walkthroughs
+     Shown only on screens ≤950px wide in portrait orientation.
+     Direct access to the map, walkthroughs and shop in portrait.
      ============================================================ -->
 <div id="mobile-feed">
-  <!-- HERO BLOCK — scale & awe, the "wow moment" -->
-  <div class="mf-hero">
-    <div class="mf-hero-brand">
+  <div class="mf-hero-brand">
+    <button class="mf-home" type="button" aria-label="Ancient Atlas, back to top" onclick="document.getElementById('mobile-feed').scrollTop=0">
       <span class="mf-hero-icon" aria-hidden="true">
         <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -2436,45 +2347,29 @@ body.present #broadcast-controls{
         </svg>
       </span>
       <span class="mf-hero-brandname">Ancient Atlas</span>
-    </div>
-
-    <div class="mf-hero-stat">
-      <div class="mf-hero-bignum" id="mf-bignum-sites" data-target="0">0</div>
-      <div class="mf-hero-bigcaption">Ancient Sites Mapped</div>
-    </div>
-
-    <div class="mf-hero-divider"></div>
-
-    <div class="mf-hero-substats">
-      <div class="mf-substat"><strong id="mf-stat-regions" data-target="0">0</strong><span>regions</span></div>
-      <div class="mf-substat"><strong id="mf-stat-creators" data-target="0">0</strong><span>creators</span></div>
-      <div class="mf-substat"><strong id="mf-stat-vids" data-target="0">0</strong><span>walkthroughs</span></div>
-      <div class="mf-substat"><strong id="mf-stat-tours" data-target="0">0</strong><span>expeditions</span></div>
-    </div>
-
-    <!-- Static SVG world map — equirectangular scatter of all sites -->
-    <div class="mf-hero-map">
+    </button>
+    <a class="mf-shop" href="https://editions.theancientatlas.com/?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=editions&amp;utm_content=atlas_mobile_header">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/><path fill="currentColor" stroke="none" d="M12 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>
+      Shop Editions
+    </a>
+  </div>
+  <div class="mf-hero">
+    <h1 class="mf-hero-stat"><strong id="mf-bignum-sites"></strong> ancient sites</h1>
+    <p class="mf-hero-substats"><span id="mf-stat-vids"></span> walkthroughs by <span id="mf-stat-creators"></span> creators</p>
+    <button type="button" class="mf-hero-map" onclick="openMobileAtlas()" aria-label="Open the interactive world map">
       <svg id="mf-hero-svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-      <div class="mf-hero-maplabel">Every dot is a site you can explore</div>
-    </div>
-
-    <div id="rotate-hint">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-      <span>Rotate your phone for the interactive map</span>
-      <button class="rh-close" onclick="dismissRotateHint()" aria-label="Dismiss">×</button>
-    </div>
-
-    <div id="desktop-hint">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
-      <span><strong>Best experienced on desktop.</strong> The full interactive map, hover details, and climate timeline are designed for a larger screen.</span>
-      <button class="rh-close" onclick="dismissDesktopHint()" aria-label="Dismiss">×</button>
-    </div>
-
-    <div class="mf-hero-scrollcue">
-      <span>Scroll to explore walkthroughs</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </button>
+    <div class="mf-actions">
+      <button type="button" class="mf-map-open" onclick="openMobileAtlas()">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        Explore map
+      </button>
+      <button type="button" onclick="showWalkthroughs()">Walkthroughs
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+      </button>
     </div>
   </div>
+
 
   <!-- Experiences — Feel the Weight (flagship interactive) -->
   <a class="mf-exp-strip" href="/experiences/feel-the-weight/">
@@ -2500,7 +2395,21 @@ body.present #broadcast-controls{
   </a>
 
   <aside class="ed-card mf-ed-strip" data-slot="atlas_mobile" aria-label="Featured edition">
-    <video muted loop playsinline preload="none" poster="/assets/editions/alignment.webp" data-src="/assets/editions/alignment.mp4" width="640" height="480" aria-hidden="true"></video>
+    <div class="ed-view">
+      <span class="ed-kicker">Editions</span>
+      <video muted loop playsinline preload="none" poster="/assets/editions/alignment.webp" data-src="/assets/editions/alignment.mp4" width="640" height="480" aria-hidden="true"></video>
+      <button type="button" class="ed-motion" hidden aria-label="Pause mug animation">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+          <path d="M5 3h3v14H5zm7 0h3v14h-3z"/>
+          <path d="M5 3l12 7-12 7z"/>
+        </svg>
+      </button>
+      <img class="ed-still" width="800" height="600" alt="" data-compass="/assets/editions/alignment-compass.webp" hidden>
+      <button type="button" class="ed-turn" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17c4-.6 7-2.5 7-5 0-3-4.5-5.5-10-5.5S2 9 2 12s4.5 5.5 10 5.5m-3-3.2 3.4 3.2L9 21"/></svg>
+        Turn mug
+      </button>
+    </div>
     <div class="ed-caption">
       <p class="ed-title">A <em>sunrise</em> you can turn.</p>
       <div class="ed-links">
@@ -2508,12 +2417,6 @@ body.present #broadcast-controls{
         <a class="ed-all" href="https://editions.theancientatlas.com/?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=alignment_mug&amp;utm_content=atlas_mobile_collection">All editions</a>
       </div>
     </div>
-    <button type="button" class="ed-motion" hidden aria-label="Pause mug animation">
-      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
-        <path d="M5 3h3v14H5zm7 0h3v14h-3z"/>
-        <path d="M5 3l12 7-12 7z"/>
-      </svg>
-    </button>
   </aside>
 
   <!-- Island guides: an editorial discovery link alongside creator studies. -->
@@ -2597,7 +2500,7 @@ body.present #broadcast-controls{
   </div>
 
   <!-- Sticky filter chips + video feed -->
-  <div class="mf-filter-bar" id="mf-filter-bar"></div>
+  <div class="mf-filter-bar" id="mf-filter-bar" role="group" aria-label="Filter walkthroughs"></div>
   <div id="mf-content"></div>
 </div>
 
@@ -29482,6 +29385,16 @@ function watchAtlasVideo(id, ts) {
   const v = Object.values(VIDEOS).flat().find(v => v.id === id);
   playVideo(id, v?.title || 'Film', CREATORS[v?.cr]?.name || '', null, ts);
 }
+function openMobileAtlas() {
+  window._atlasWatchingSite = null;
+  window.atlasExploreMap();
+  document.getElementById('watch-feed-return').focus({preventScroll:true});
+}
+function showWalkthroughs() {
+  const filters = document.getElementById('mf-filter-bar');
+  filters.scrollIntoView({block:'start'});
+  filters.querySelector('.on')?.focus({preventScroll:true});
+}
 window.atlasExploreMap = function() {
   if (isMobileViewport()) document.body.classList.add('watch-map');
   updateMobileMode();
@@ -29494,8 +29407,10 @@ window.atlasExploreMap = function() {
 function returnToAtlasFeed() {
   closeAtlasStoneWeights({restoreFocus: false, restoreMap: false});
   window.atlasObelisks?.closePanel();
+  const restore = document.activeElement === document.getElementById('watch-feed-return');
   document.body.classList.remove('watch-map');
   updateMobileMode();
+  if (restore) document.querySelector('.mf-map-open').focus({preventScroll:true});
 }
 
 function closeVideo(cardEl) {
@@ -29517,8 +29432,7 @@ function closeFloatingPlayer() {
 // ============================================================
 // MOBILE EXPERIENCE
 // ----------------------------------------------------------
-// Two paradigms, one device. Portrait = YouTube-centric feed.
-// Landscape = full-screen map. The orientation IS the mode switcher.
+// Landscape opens the map. Portrait opens the feed with an optional map view.
 // ============================================================
 let mobileFilter = 'all'; // 'all' or 'creator:<key>'
 
@@ -29547,60 +29461,50 @@ function updateMobileMode() {
   }
 }
 
-function dismissRotateHint() {
-  try { localStorage.setItem('aa_rotateHintDismissed', '1'); } catch(e) {}
-  const hint = document.getElementById('rotate-hint');
-  if (hint) hint.style.display = 'none';
-}
-
-function dismissDesktopHint() {
-  try { localStorage.setItem('aa_desktopHintDismissed', '1'); } catch(e) {}
-  const hint = document.getElementById('desktop-hint');
-  if (hint) hint.classList.add('dismissed');
-}
-
-// Apply persisted dismissals on first paint
-(function() {
-  try {
-    if (localStorage.getItem('aa_desktopHintDismissed')) {
-      document.addEventListener('DOMContentLoaded', () => {
-        const h = document.getElementById('desktop-hint');
-        if (h) h.classList.add('dismissed');
-      });
-    }
-    if (localStorage.getItem('aa_rotateHintDismissed')) {
-      document.addEventListener('DOMContentLoaded', () => {
-        const h = document.getElementById('rotate-hint');
-        if (h) h.style.display = 'none';
-      });
-    }
-  } catch(e) {}
-})();
+// On phones the scroll container is the feed, not the document. Restore its
+// position on a cold Back from Editions. A cached page retains its own state.
+const phoneFeed = document.getElementById('mobile-feed');
+phoneFeed.addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link || link.hostname !== 'editions.theancientatlas.com' ||
+      e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const shopReturn = {
+    top: phoneFeed.scrollTop,
+    filter: mobileFilter,
+    left: document.getElementById('mf-filter-bar').scrollLeft
+  };
+  history.replaceState({...history.state, shopReturn}, '');
+});
+window.addEventListener('pageshow', e => {
+  const saved = history.state?.shopReturn;
+  if (!saved) return;
+  const rest = {...history.state};
+  delete rest.shopReturn;
+  history.replaceState(rest, '');
+  if (e.persisted || !document.body.classList.contains('mobile-portrait') ||
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' ||
+      new URLSearchParams(location.search).has('site')) return;
+  if (saved.filter !== mobileFilter) setMobileFilter(saved.filter);
+  document.getElementById('mf-filter-bar').scrollLeft = saved.left;
+  phoneFeed.scrollTop = saved.top;
+});
 
 function setMobileFilter(filter) {
   mobileFilter = filter;
   renderMobileFeed();
 }
 
-let mobileHeroRevealed = false;  // run reveal sequence only once per session
+let mobileHeroRevealed = false;
 
 function renderMobileFeed() {
   const content = document.getElementById('mf-content');
   const filterBar = document.getElementById('mf-filter-bar');
   if (!content || !filterBar) return;
 
-  // ===== Hero reveal sequence (first render only) =====
+  // Build the constellation once.
   if (!mobileHeroRevealed) {
     mobileHeroRevealed = true;
     revealMobileHero();
-  }
-
-  // Rotate-hint visibility (respect dismissed flag)
-  const hint = document.getElementById('rotate-hint');
-  if (hint) {
-    let dismissed = false;
-    try { dismissed = localStorage.getItem('aa_rotateHintDismissed') === '1'; } catch(e) {}
-    hint.style.display = dismissed ? 'none' : 'flex';
   }
 
   // ===== Filter chips: All + each creator that has at least one video =====
@@ -29617,6 +29521,7 @@ function renderMobileFeed() {
     chipHtml += `<button class="mf-chip ${active ? 'on' : ''}" onclick="setMobileFilter('creator:${key}')">${c.name}</button>`;
   });
   filterBar.innerHTML = chipHtml;
+  for (const chip of filterBar.children) chip.setAttribute('aria-pressed', chip.classList.contains('on'));
 
   // ===== Build the feed BY SITE =====
   // "All" → every site with at least one walkthrough, ordered by walkthrough count desc.
@@ -29896,29 +29801,7 @@ if (typeof window !== 'undefined') {
   };
 }
 
-// Animate a number from 0 → target with cubic ease-out.
-// Synced to the reveal animation cadence so it lands when the
-// stat block fades in. Tabular numerals keep width steady so
-// the count doesn't jiggle the layout horizontally.
-function animateCount(el, target, duration, delay) {
-  if (!el) return;
-  setTimeout(() => {
-    const start = performance.now();
-    function step(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = Math.round(target * eased);
-      if (t < 1) requestAnimationFrame(step);
-      else el.textContent = target;
-    }
-    requestAnimationFrame(step);
-  }, delay);
-}
-
-// Build the static SVG world map — equirectangular projection of every
-// site as a dot. The constellation of dots IS the "wow moment": users
-// see how many sites exist and where they cluster without needing the
-// interactive map. Tier-1 sites render brighter; later tiers fade back.
+// The constellation and its label open the same interactive map in portrait.
 function buildMobileHeroMap() {
   const svg = document.getElementById('mf-hero-svg');
   if (!svg) return;
@@ -29932,44 +29815,29 @@ function buildMobileHeroMap() {
   };
 
   let html = '';
-  // Subtle frame line at the equator to add a hint of geographic context
-  html += `<line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="rgba(201,168,76,.06)" stroke-width="1" stroke-dasharray="2 4"/>`;
+  for (let y = 50; y < H; y += 50)
+    html += `<path d="M0 ${y}h800" stroke="#eac184" opacity=".065"/>`;
+  for (let x = 50; x < W; x += 50)
+    html += `<path d="M${x} 0v400" stroke="#eac184" opacity=".065"/>`;
 
   // Sort tier-3 first, tier-1 last → tier-1 dots paint on top
   const sorted = [...SITES].sort((a, b) => (b.tier || 3) - (a.tier || 3));
-  sorted.forEach((s, i) => {
+  sorted.forEach(s => {
     const [x, y] = project(s.lat, s.lng);
     const tier = s.tier || 3;
     const r = tier === 1 ? 3.5 : tier === 2 ? 2.5 : 1.8;
-    // Stagger the dot appearance for the "scanning" effect
-    const delay = 1400 + (i * 4);  // start after hero block reveals
-    html += `<circle class="site-dot tier-${tier}" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${delay}ms"/>`;
+    html += `<circle class="site-dot tier-${tier}" cx="${x}" cy="${y}" r="${r}"/>`;
   });
 
   svg.innerHTML = html;
 }
 
-// Trigger the full hero reveal: count up the big numbers, build the
-// world-map scatterplot. CSS handles all the fade-in choreography.
 function revealMobileHero() {
-  // Compute live stats from current data so the numbers are accurate
-  const totalSites = SITES.length;
-  const regionSet = new Set(SITES.map(s => s.region).filter(Boolean));
-  const totalRegions = regionSet.size;
-  const totalCreators = Object.keys(CREATORS).length;
-  const totalVids = Object.values(VIDEOS).reduce((sum, arr) => sum + arr.length, 0);
-  const totalTours = (typeof TOURS !== 'undefined')
-    ? Object.values(TOURS).reduce((sum, arr) => sum + arr.length, 0)
-    : 0;
-
-  // Counter animations — synced to CSS reveal delays so they land in tempo
-  animateCount(document.getElementById('mf-bignum-sites'), totalSites, 1400, 400);
-  animateCount(document.getElementById('mf-stat-regions'), totalRegions, 900, 1100);
-  animateCount(document.getElementById('mf-stat-creators'), totalCreators, 900, 1200);
-  animateCount(document.getElementById('mf-stat-vids'), totalVids, 1100, 1300);
-  animateCount(document.getElementById('mf-stat-tours'), totalTours, 800, 1400);
-
-  // Build the constellation
+  document.getElementById('mf-bignum-sites').textContent = SITES.length.toLocaleString('en-US');
+  // A single walk can be linked to several sites.
+  const videos = Object.values(VIDEOS).flat();
+  document.getElementById('mf-stat-creators').textContent = new Set(videos.map(v => v.cr)).size;
+  document.getElementById('mf-stat-vids').textContent = new Set(videos.map(v => v.id)).size.toLocaleString('en-US');
   buildMobileHeroMap();
 }
 
@@ -29999,8 +29867,16 @@ function renderMobileCreatorSection(key, c, s) {
   </div>`;
 }
 
-// React to orientation changes + viewport resize
-window.addEventListener('resize', updateMobileMode);
+// Mobile browser chrome expands on scroll. A height-only resize within the
+// same layout must not rebuild hundreds of site panels under the reader.
+let feedWidth = innerWidth;
+let feedPortrait = isPortrait();
+window.addEventListener('resize', () => {
+  if (innerWidth === feedWidth && isPortrait() === feedPortrait) return;
+  feedWidth = innerWidth;
+  feedPortrait = isPortrait();
+  updateMobileMode();
+});
 
 // Re-seat the zoom floor whenever the map box changes width, so the world keeps
 // filling the frame after a resize, a sidebar toggle or a device rotation.
@@ -30080,13 +29956,9 @@ function maybeShowWelcome() {
   if (document.body.classList.contains('present')) return true;
 
   // The card teaches one thing: a pin opens a walkthrough and it plays here.
-  // In portrait there is no map and no rail - #map-wrap is display:none and the
-  // page renders the mobile feed instead - so every frame would be describing
-  // an interface the reader will never see, stacked as a third instruction on
-  // top of the two banners that layout already carries. Gate on the map being
-  // present rather than on a width, so this stays correct if the breakpoints
-  // move. Deliberately does NOT mark the card as seen: rotate into landscape,
-  // the map appears, and the lesson becomes true and gets shown.
+  // The introductory lesson is for an initial map visit. Never interrupt
+  // a reader who deliberately opened the portrait map from the feed.
+  if (document.body.classList.contains('watch-map')) return true;
   if (!mapIsOnScreen()) return false;
 
   // A question rather than a claim. A statement asks to be believed; a
@@ -30954,6 +30826,6 @@ document.addEventListener('DOMContentLoaded', () => {
     <a href="/library/megaliths.html" target="_blank" rel="noopener" id="library-drawer-footer-link">Open in new tab →</a>
   </footer>
 </aside>
-<button id="watch-feed-return" onclick="returnToAtlasFeed()">Back to films</button><script>renderFeatureBrowsers();</script>
+<button id="watch-feed-return" onclick="returnToAtlasFeed()">← Feed</button><script>renderFeatureBrowsers();</script>
 </body>
 </html>

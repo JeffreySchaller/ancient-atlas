@@ -7,6 +7,7 @@ const publicDir = path.join(__dirname, '..', 'public');
 const atlas = 'https://theancientatlas.com/';
 const store = 'https://editions.theancientatlas.com/';
 const home = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
+assert.equal(home.match(/src="\/assets\/js\/analytics\.js/g)?.length, 1);
 assert.doesNotMatch(home, /winter-mug|winter_mug|the-mammoth-portrait-mug|Wear the deep past/);
 assert.doesNotMatch(fs.readFileSync(path.join(publicDir, 'creators/index.html'), 'utf8'),
   /<a[^>]*href="https:\/\/editions\.theancientatlas\.com[^>]*target="_blank"/);
@@ -19,10 +20,12 @@ assert.match(template, /editionsBase \+ '\?from=feel-the-weight'/);
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     for (const mobile of [false, true]) {
-      const page = await browser.newPage({ viewport: { width: mobile ? 390 : 1440, height: 850 } });
+      const page = await browser.newPage({ viewport: { width: mobile ? 390 : 1440, height: mobile ? 640 : 850 }, hasTouch: mobile, isMobile: mobile });
       page.setDefaultTimeout(30000);
       let downloads = 0;
-      await page.addInitScript(() => {
+      // Exercise the phone's first-visit consent prompt. Never grant analytics
+      // on the store fixture or send an event to a real analytics endpoint.
+      if (!mobile) await page.addInitScript(() => {
         localStorage.setItem('aa_welcomeSeen_v1', '1');
         localStorage.setItem('atlas-analytics-v1', 'granted');
       });
@@ -43,10 +46,23 @@ assert.match(template, /editionsBase \+ '\?from=feel-the-weight'/);
         .map(([, name, data]) => [name, data.promotion_id, data.creative_slot]));
       const wait = ms => page.waitForTimeout(ms);
       await page.goto(atlas, { waitUntil:'domcontentloaded' });
+      const feed = page.locator('#mobile-feed');
+      const shop = page.locator('.mf-shop');
+      const feedTop = () => feed.evaluate(el => el.scrollTop);
+      if (mobile) {
+        await page.locator('[data-choice="granted"]').tap();
+        assert.equal(await feedTop(), 0, 'consent should not jump down to settings');
+        await page.locator('.mf-map-open').tap();
+        await page.locator('#watch-feed-return').waitFor();
+        assert(await page.locator('#map').isVisible());
+        await page.locator('#watch-feed-return').tap();
+        assert.equal(await feedTop(), 0);
+        assert.equal(new URL(await shop.getAttribute('href')).searchParams.get('utm_content'), 'atlas_mobile_header');
+      }
       const card = page.locator(mobile ? '.mf-ed-strip' : '.ed-bloom');
       const tile = page.locator('.ed-tile');
       const video = card.locator('video');
-      const motion = card.locator('button');
+      const motion = card.locator('.ed-motion');
       const slot = mobile ? 'atlas_mobile' : 'atlas_desktop';
       const offer = card.locator('.ed-product');
       const all = card.locator('.ed-all');
@@ -86,8 +102,21 @@ assert.match(template, /editionsBase \+ '\?from=feel-the-weight'/);
       assert.deepEqual(await events(), [view]);
       await motion.click();
       assert(await video.evaluate(v => v.paused));
+      if (mobile) {
+        const turn = card.locator('.ed-turn');
+        const still = card.locator('.ed-still');
+        await turn.tap();
+        await still.waitFor();
+        await still.evaluate(img => img.decode());
+        const first = await still.getAttribute('data-side');
+        await turn.tap();
+        await still.evaluate(img => img.decode());
+        assert.notEqual(first, await still.getAttribute('data-side'));
+        assert.deepEqual(await events(), [view], 'turning must not count as a store click');
+      }
       await motion.click();
       assert(await video.evaluate(v => !v.paused));
+      if (mobile) assert(await card.locator('.ed-still').isHidden());
       await page.emulateMedia({reducedMotion:'reduce'});
       await motion.waitFor({state:'hidden'});
       assert(await video.evaluate(v => v.paused));
@@ -109,6 +138,34 @@ assert.match(template, /editionsBase \+ '\?from=feel-the-weight'/);
       assert.equal(new URL(page.url()).pathname, '/');
       await page.goBack({waitUntil:'domcontentloaded'});
       assert.equal(page.url(), atlas);
+      if (mobile) {
+        const filters = page.locator('#mf-filter-bar');
+        await page.locator('.mf-home').tap();
+        await page.locator('.mf-actions button').last().tap();
+        await filters.getByText('Photographs', {exact:true}).tap();
+        const top = await feedTop();
+        assert(top > 0 && (await shop.boundingBox()).y < 20);
+        // Tap the visible sticky link. Locator auto-scrolling can center its
+        // original flow position before the click and change the value under test.
+        const box = await shop.boundingBox();
+        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+        await page.waitForURL(store + '**');
+        assert.equal(page.context().pages().length, 1);
+        await page.goBack({waitUntil:'load'});
+        await page.waitForFunction(() => document.querySelector('#mf-filter-bar .on')?.textContent === 'Photographs');
+        assert(Math.abs(await feedTop() - top) < 5, 'Back should restore the reading position');
+        await page.locator('.mf-home').tap();
+        for (const width of [320, 375, 430]) {
+          await page.setViewportSize({width, height: 740});
+          assert(await feed.evaluate(el => el.scrollWidth <= el.clientWidth));
+          assert((await shop.boundingBox()).height >= 44);
+          assert((await offer.boundingBox()).height >= 44);
+        }
+        await card.scrollIntoViewIfNeeded();
+        await card.locator('.ed-turn').tap();
+        await card.locator('.ed-still').evaluate(img => img.decode());
+        assert.equal(downloads, 0, 'turning a reduced-motion still should not load the loop');
+      }
       await page.close();
       console.log(slot + ' passed. Lazy motion, reduced motion, consented tracking, same-tab navigation and Back.');
     }

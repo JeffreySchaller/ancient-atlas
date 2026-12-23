@@ -50,11 +50,16 @@
       // visit sees a still, and switching that preference stops playback.
       if (active && !reduced.matches && !toggle.classList.contains('paused')) {
         if (!video.src) video.src = video.dataset.src;
-        if (video.paused) video.play().catch(() => { /* Poster if playback is unavailable. */ });
+        if (video.paused) video.play().catch(error => {
+          if (error.name !== 'NotAllowedError') return;
+          toggle.classList.add('paused');
+          toggle.setAttribute('aria-label', 'Play mug animation');
+          toggle.hidden = reduced.matches;
+        });
       } else {
         video.pause();
       }
-      toggle.hidden = reduced.matches || !video.readyState;
+      toggle.hidden = reduced.matches || (!video.readyState && !toggle.classList.contains('paused'));
       if (!active) {
         clearTimeout(timers.get(card));
         timers.delete(card);
@@ -88,12 +93,31 @@
     product.addEventListener('auxclick', select);
     const video = card.querySelector('video');
     const toggle = card.querySelector('.ed-motion');
-    video.addEventListener('playing', () => { toggle.hidden = reduced.matches; });
-    toggle.addEventListener('click', () => {
-      const paused = toggle.classList.toggle('paused');
+    const turn = card.querySelector('.ed-turn');
+    const still = card.querySelector('.ed-still');
+    function setPaused(paused) {
+      if (still && !paused) still.hidden = true;
+      toggle.classList.toggle('paused', paused);
       toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' mug animation');
       sync();
-    });
+    }
+    video.addEventListener('playing', () => { toggle.hidden = reduced.matches; });
+    toggle.addEventListener('click', () => setPaused(!toggle.classList.contains('paused')));
+    if (turn) {
+      // Use the two exact end views from the render. No seek or autoplay
+      // permission is needed, even on a phone set to reduce motion.
+      turn.hidden = false;
+      still.addEventListener('error', () => { still.hidden = true; turn.hidden = true; });
+      turn.addEventListener('click', () => {
+        const phase = video.currentTime / video.duration;
+        const compass = still.hidden ? phase >= .25 && phase < .75 : still.dataset.side === 'compass';
+        setPaused(true);
+        still.dataset.side = compass ? 'sunrise' : 'compass';
+        still.alt = compass ? 'Sunrise over the stone doorway' : 'Eight-petal compass on the reverse';
+        still.src = compass ? video.poster : still.dataset.compass;
+        still.hidden = false;
+      });
+    }
   }
 
   for (const type of ['mouseenter', 'mouseleave', 'focusin', 'focusout']) {

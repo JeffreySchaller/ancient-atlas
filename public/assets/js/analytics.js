@@ -65,7 +65,14 @@
     panel.querySelector('[data-choice="granted"]').hidden = true;
     panel.querySelector('[data-choice="denied"]').textContent = 'Close';
   }
-  settings.addEventListener('click', () => { const menu = document.getElementById('atlas-map-tools'); if (menu) menu.open = false; panel.hidden = false; panel.querySelector(blocked ? '[data-choice="denied"]' : 'button').focus(); });
+  let openedFromSettings = false;
+  settings.addEventListener('click', () => {
+    openedFromSettings = true;
+    const menu = document.getElementById('atlas-map-tools');
+    if (menu) menu.open = false;
+    panel.hidden = false;
+    panel.querySelector(blocked ? '[data-choice="denied"]' : 'button').focus();
+  });
   panel.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', () => {
     consent = blocked ? 'denied' : button.dataset.choice;
     try { localStorage.setItem(key, consent); } catch (_) { /* Page-local choice. */ }
@@ -75,7 +82,12 @@
       gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       location.reload();
     }
-    (document.querySelector('#atlas-map-tools summary') || settings).focus();
+    // First-time visitors have no trigger to return to. The mobile settings
+    // menu lives well below the fold and focusing it would skip the introduction.
+    if (openedFromSettings) {
+      (document.querySelector('#atlas-map-tools summary') || settings).focus({ preventScroll: true });
+      openedFromSettings = false;
+    }
   }));
   document.body.appendChild(settings);
   document.body.appendChild(panel);
