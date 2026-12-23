@@ -187,34 +187,6 @@ text-decoration:none;box-shadow:0 6px 16px rgba(201,168,76,.22);margin-top:12px}
 
 /* Glyph sizing — all glyphs fit inside the 20px .stat-val box, optically balanced */
 .stat-support .stat-support-glyph{font-size:18px;line-height:1;text-align:center;filter:drop-shadow(0 0 6px rgba(201,168,76,.22))}
-.stat-action .stat-editions-glyph{font-size:20px;line-height:1;text-align:center;filter:drop-shadow(0 0 6px rgba(201,168,76,.22))}
-.stat-action:hover .stat-editions-glyph{color:#E8C896}
-.stat-shop-icon{width:11px;height:11px;display:inline-block;vertical-align:-1px;margin-right:4px;color:var(--champagne);opacity:.9}
-.stat-action:hover .stat-shop-icon{opacity:1;color:#E8C896}
-/* Editions -- featured pill + hover bloom (desktop) */
-.ed-wrap{position:relative}
-.ed-featured{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.30);box-shadow:0 0 0 1px rgba(201,168,76,.05),0 6px 18px rgba(201,168,76,.06)}
-.ed-featured .stat-val{color:var(--amber)}
-.ed-featured .stat-shop-icon{width:12px;height:12px;opacity:1;color:var(--amber)}
-.ed-featured:hover{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.45);transform:translateY(-1px)}
-.ed-bloom{position:absolute;top:calc(100% + 12px);right:-6px;transform:translateY(-6px) scale(.98);width:288px;background:linear-gradient(160deg,rgba(26,26,34,.98),rgba(13,13,18,.98));border:1px solid rgba(201,168,76,.30);border-radius:14px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.06);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1);z-index:1200}
-.ed-bloom::before{content:"";position:absolute;top:-7px;right:26px;width:12px;height:12px;background:rgba(26,26,34,.98);border-left:1px solid rgba(201,168,76,.30);border-top:1px solid rgba(201,168,76,.30);transform:rotate(45deg)}
-.ed-bloom::after{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}  /* invisible hover-bridge across the 12px gap so slow cursor moves keep the bloom open */
-.ed-wrap:hover .ed-bloom,.ed-wrap:focus-within .ed-bloom{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-a.ed-mug{display:block;text-decoration:none;visibility:hidden}
-.ed-wrap:hover .ed-mug,.ed-wrap:focus-within .ed-mug{visibility:visible}
-.ed-mug:focus-visible,.mf-ed-strip:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.ed-mug img{width:100%;height:173px;display:block;object-fit:cover;object-position:center 51%;border-radius:9px;background:#f6f3ee;margin-bottom:13px}
-.ed-mug .ed-bloom-title,.ed-mug .ed-bloom-sub{display:block}
-.ed-mug .ed-bloom-sub{line-height:1.5;margin-top:6px}
-.ed-bloom-imgs{display:flex;gap:8px;margin-bottom:11px}
-.ed-thumb{width:50%;margin:0}
-.ed-thumb img{width:100%;height:120px;object-fit:cover;border-radius:9px;outline:1px solid rgba(201,168,76,.16);background:#000;display:block}
-.ed-thumb figcaption{font-family:var(--font-mono);font-size:10px;color:var(--mist);letter-spacing:.02em;margin-top:5px;text-align:center;white-space:nowrap}
-.ed-thumb figcaption b{color:var(--amber);font-weight:600}
-.ed-bloom-title{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--ivory);line-height:1.1}
-.ed-bloom-sub{font-size:12px;color:var(--mist);margin-top:3px}
-.ed-cta-full{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--obsidian);background:linear-gradient(180deg,#F3D998,#E8B960);padding:9px 14px;border-radius:9px;text-decoration:none;box-shadow:0 6px 16px rgba(201,168,76,.22);margin-top:12px}
 /* Experiences -- Feel the Weight hover bloom (desktop). Mirrors .ed-bloom, but the
    "product shot" is the experience itself: the stone, the 6-ft figure, and a pull bar
    that creeps to 4% on hover -- the whole gag in miniature. */
@@ -243,7 +215,6 @@ a.ed-mug{display:block;text-decoration:none;visibility:hidden}
 .fw-bloom-sub{font-size:12px;color:var(--mist);margin-top:3px}
 .fw-cta-full{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--obsidian);background:linear-gradient(180deg,#F3D998,#E8B960);padding:9px 14px;border-radius:9px;text-decoration:none;box-shadow:0 6px 16px rgba(201,168,76,.22);margin-top:12px}
 
-.mf-shop-icon{width:11px;height:11px;display:inline-block;vertical-align:-1px;margin-right:3px}
 .stat-contact .stat-contact-glyph{font-size:17px;line-height:1;text-align:center;filter:drop-shadow(0 0 6px rgba(201,168,76,.22));font-family:var(--font-mono);font-variant-emoji:text}
 .stat-library-glyph{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;color:var(--champagne);filter:drop-shadow(0 0 6px rgba(201,168,76,.22));transition:transform .2s;line-height:1}
 .stat-library-glyph svg{width:100%;height:100%;display:block}
@@ -1634,17 +1605,6 @@ body.present #broadcast-controls{
     color:rgba(201,168,76,.25);
     font-size:11px;
   }
-  /* Editions — delicate shop strip in the mobile feed */
-  .mf-ed-strip{display:flex;align-items:center;gap:12px;margin:14px 20px 18px;padding:11px 13px;background:rgba(22,22,29,.5);border:1px solid rgba(201,168,76,.18);border-radius:12px;text-decoration:none}
-  .mf-ed-strip:active{background:rgba(201,168,76,.06);border-color:rgba(201,168,76,.30)}
-  .mf-ed-strip img{width:54px;height:54px;border-radius:9px;object-fit:cover;flex-shrink:0;background:#000}
-  .mf-ed-strip.mf-mug img{width:72px;height:72px;background:#f6f3ee}
-  .mf-ed-strip .mf-ed-t{flex:1;min-width:0}
-  .mf-ed-strip .mf-ed-eb,.mf-ed-strip .mf-ed-ti,.mf-ed-strip .mf-ed-sb{display:block}
-  .mf-ed-strip .mf-ed-eb{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne)}
-  .mf-ed-strip .mf-ed-ti{font-family:'Fraunces',serif;font-size:16px;color:var(--ivory);line-height:1.1;margin-top:1px}
-  .mf-ed-strip .mf-ed-sb{font-size:11px;color:var(--mist);margin-top:2px}
-  .mf-ed-strip .mf-ed-ar{color:var(--amber);font-weight:700;font-size:18px;flex-shrink:0}
   .mf-exp-strip{display:flex;align-items:center;gap:13px;margin:16px 20px 4px;padding:14px 15px;background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(22,22,29,.62));border:1px solid rgba(232,185,96,.34);border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .mf-exp-strip:active{background:linear-gradient(135deg,rgba(201,168,76,.20),rgba(22,22,29,.62));border-color:rgba(232,185,96,.5)}
   .mf-exp-strip .mf-exp-glyph{font-size:30px;line-height:1;color:var(--champagne);flex-shrink:0;filter:drop-shadow(0 0 10px rgba(232,185,96,.4));font-variant-emoji:text}
@@ -2159,8 +2119,9 @@ body.present #broadcast-controls{
 .patterns-map-entry{display:block;margin:12px 0;padding:12px;border:1px solid #587e79;border-radius:10px;background:linear-gradient(120deg,#203a38,#202c38);text-decoration:none;color:#f0eee9}.patterns-map-entry strong{display:block;font-size:13px}.patterns-map-entry span{display:block;margin-top:5px;font-size:11px;color:#b6d5cf}.patterns-map-entry:focus-visible{outline:2px solid #e8b960;outline-offset:3px}
 </style>
 <script data-goatcounter="https://ancientatlas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script defer src="/assets/js/analytics.js"></script>
-<script defer src="/assets/js/winter-mug.js"></script>
+<script defer src="/assets/js/analytics.js?v=alignment"></script>
+<link rel="stylesheet" href="/assets/editions/preview.css">
+<script defer src="/assets/editions/preview.js"></script>
 <link rel="stylesheet" href="/assets/meditation-day.css">
 <script defer src="/assets/js/meditation-day.js"></script>
 <link rel="stylesheet" href="/assets/site-photos.css">
@@ -2203,19 +2164,27 @@ body.present #broadcast-controls{
     <div class="hb-wrap"><a class="nav-tile" href="/library/index.html" title="The Library"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 7.1 C10.1 5.4 7 4.9 4.1 5.3 V17.9 C7 17.5 10.1 18 12 19.7"/><path d="M12 7.1 C13.9 5.4 17 4.9 19.9 5.3 V17.9 C17 17.5 13.9 18 12 19.7"/><path d="M12 7.1 V19.7"/></svg><span class="nav-lbl">Articles</span></a><div class="hb" aria-hidden="true"><p class="hb-k">The Library</p><p class="hb-t">How to read a site before anyone tells you what it means.</p><p class="hb-s">The vocabulary: what counts as a megalith, what a joint can prove, what the ground remembers.</p><div class="hb-rows"><div class="hb-row"><span>What is a megalith?</span><b></b></div><div class="hb-row"><span>Stone Circles</span><b></b></div><div class="hb-row"><span>Mini Megaliths</span><b></b></div><div class="hb-row"><span>True Monoliths</span><b></b></div><div class="hb-row"><span>and more</span><b></b></div></div><a class="hb-cta" href="/library/index.html">Open the Library &rarr;</a></div></div>
     <div class="hb-wrap"><a class="nav-tile" href="/patterns/" title="Patterns"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5.2" cy="7.6" r="1.7"/><circle cx="18.8" cy="6.8" r="1.7"/><circle cx="12" cy="17.2" r="1.7"/><path d="M6.9 7.4 L17.1 6.9"/><path d="M6.2 9.1 L11 15.7"/><path d="M13.1 15.8 L17.9 8.4"/></svg><span class="nav-lbl">Patterns</span></a><div class="hb" aria-hidden="true"><p class="hb-k">Patterns</p><div class="hb-glyphs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8 C8 6.4, 16 6.4, 21 8"/><path d="M3 12 C8 10.4, 16 10.4, 21 12"/><path d="M3 16 C8 14.4, 16 14.4, 21 16"/><circle cx="17.6" cy="19.4" r="2.1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 19 L3 8 L7 5 L11 5 L13 9 L13 19 Z"/><path d="M21 19 L21 6 L17 6 L13 9 L13 19 Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2 L14 2 L15.5 5 L13 7 L9 7 L8.5 4 Z"/><path d="M3 13 L7 12 L9 15 L7 19 L3 18 L2 15 Z"/><path d="M16 14 L20 13 L22 16 L20 20 L17 20 L15 17 Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8 L12 4 L20 8 L20 18 L12 22 L4 18 Z"/><path d="M4 8 L12 12 L20 8 M12 12 L12 22"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3 L15 3 L15 14 L12 21 L9 14 Z"/><path d="M9 7 L15 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5 L21 5" stroke-width="0.7" opacity="0.5"/><path d="M3 10 L21 10" stroke-width="0.9" opacity="0.7"/><path d="M3 15 L21 15" stroke-width="1.2" opacity="0.85"/><path d="M3 20 L21 20" stroke-width="1.7"/></svg></div><p class="hb-t">What people made possible.</p><p class="hb-s">24 ways to look closer. Discover recurring features and the creators who show them.</p><a class="hb-cta" href="/patterns/">See the patterns &rarr;</a></div></div>
     <div class="ed-wrap">
-      <a class="nav-tile is-featured" href="https://editions.theancientatlas.com" target="_blank" rel="noopener" title="Editions"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.6 8.9 L19.4 8.9 L18.6 20.6 L5.4 20.6 Z"/><path d="M8.4 8.9 L8.4 6 C8.4 4.5 9.9 3.1 12 3.1 C14.1 3.1 15.6 4.5 15.6 6 L15.6 8.9"/></svg><span class="nav-lbl">Editions</span></a>
-      <div class="ed-bloom">
-        <div class="ed-bloom-imgs">
-          <figure class="ed-thumb"><img src="/img/editions/mammoth-model.jpg" alt="Model wearing the Mammoth hoodie" loading="lazy" /><figcaption>The Mammoth · <b>$56</b></figcaption></figure>
-          <figure class="ed-thumb"><img src="https://imgproxy.fourthwall.dev/UNIudsh7Lc1AqdgtuTKgWUY1DsBatKgV3tNPnJkl2CM/w:720/sm:1/enc/aWvsIkkgqW3y-2e0/WI51INxVJ45IMjuX/-_GOsce0CUB1iFlN/dKIK-AAYfT_5mbY8/awtlk46OAzVpDGct/QlaPglh5BX2Txjv_/E2huZkRjPiB8BzBb/dQya5a5JXUaVuCE4/TNe4BiPiRQ5_eFAk/JJVczahnrhebtEuR/wSxnGHIV0fO7dWtj/UED9Ebg9ldog8xHO/KFlZzTMnp7uPlypP/xMfTgZ_pYJo1WAbi/NaW_1YuplSM.jpg" alt="The Sabertooth Night Mug" loading="lazy" /><figcaption>The Sabertooth · <b>$18</b></figcaption></figure>
+      <a class="nav-tile ed-tile" href="https://editions.theancientatlas.com/">
+        <span class="ed-medallion" aria-hidden="true"></span>
+        <span>Editions<small>Catch the sun</small></span>
+      </a>
+      <aside class="ed-card ed-bloom" data-slot="atlas_desktop" aria-label="Featured edition">
+        <video muted loop playsinline preload="none" poster="/assets/editions/alignment.webp" data-src="/assets/editions/alignment.mp4" width="640" height="480" aria-hidden="true"></video>
+        <div class="ed-caption">
+          <p class="ed-title">A <em>sunrise</em> you can turn.</p>
+          <div class="ed-links">
+            <a class="ed-product" href="https://editions.theancientatlas.com/products/alignment-mug?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=alignment_mug&amp;utm_content=atlas_desktop">Alignment Mug · $18 <span aria-hidden="true">→</span></a>
+            <a class="ed-all" href="https://editions.theancientatlas.com/?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=alignment_mug&amp;utm_content=atlas_desktop_collection">All editions</a>
+          </div>
         </div>
-        <div class="ed-bloom-title">Wear the deep past.</div>
-        <div class="ed-bloom-sub">The sabertooth and the mammoth, drawn in gold.</div>
-        <a class="ed-cta-full" href="https://editions.theancientatlas.com" target="_blank" rel="noopener">Claim yours →</a>
-      </div>
+        <button type="button" class="ed-motion" hidden aria-label="Pause mug animation">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+            <path d="M5 3h3v14H5zm7 0h3v14h-3z"/>
+            <path d="M5 3l12 7-12 7z"/>
+          </svg>
+        </button>
+      </aside>
     </div>
-    
-    
   </div>
 </header>
 <!-- ============================================================
@@ -2530,6 +2499,23 @@ body.present #broadcast-controls{
     <span class="mf-exp-ar" aria-hidden="true">→</span>
   </a>
 
+  <aside class="ed-card mf-ed-strip" data-slot="atlas_mobile" aria-label="Featured edition">
+    <video muted loop playsinline preload="none" poster="/assets/editions/alignment.webp" data-src="/assets/editions/alignment.mp4" width="640" height="480" aria-hidden="true"></video>
+    <div class="ed-caption">
+      <p class="ed-title">A <em>sunrise</em> you can turn.</p>
+      <div class="ed-links">
+        <a class="ed-product" href="https://editions.theancientatlas.com/products/alignment-mug?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=alignment_mug&amp;utm_content=atlas_mobile">Alignment Mug · $18 <span aria-hidden="true">→</span></a>
+        <a class="ed-all" href="https://editions.theancientatlas.com/?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=alignment_mug&amp;utm_content=atlas_mobile_collection">All editions</a>
+      </div>
+    </div>
+    <button type="button" class="ed-motion" hidden aria-label="Pause mug animation">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+        <path d="M5 3h3v14H5zm7 0h3v14h-3z"/>
+        <path d="M5 3l12 7-12 7z"/>
+      </svg>
+    </button>
+  </aside>
+
   <!-- Island guides: an editorial discovery link alongside creator studies. -->
 
   <div class="atlas-creator-links">
@@ -2594,9 +2580,9 @@ body.present #broadcast-controls{
       <span class="mf-mininav-label">What people made possible</span>
     </a>
     <span class="mf-mininav-sep" aria-hidden="true">·</span>
-    <a class="mf-mininav-link" href="https://editions.theancientatlas.com" target="_blank" rel="noopener">
-      <span class="mf-mininav-glyph" aria-hidden="true">8</span>
-      <span class="mf-mininav-label"><svg class="mf-shop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6 L13 6 L12.5 14 L3.5 14 Z"/><path d="M5.5 6 L5.5 4 C5.5 3 6.5 2 8 2 C9.5 2 10.5 3 10.5 4 L10.5 6"/></svg>Editions</span>
+    <a class="mf-mininav-link" href="https://editions.theancientatlas.com/">
+      <span class="ed-medallion" aria-hidden="true"></span>
+      <span class="mf-mininav-label">Editions</span>
     </a>
     <span class="mf-mininav-sep" aria-hidden="true">·</span>
     <a class="mf-mininav-link" href="#" onclick="openSupport();return false;">
@@ -2609,35 +2595,6 @@ body.present #broadcast-controls{
       <span class="mf-mininav-label">Contact</span>
     </a>
   </div>
-
-  <!-- The offer replaces only the two Editions features during the 28-day study. -->
-  <template id="winter-mug">
-    <a class="ed-bloom ed-mug" data-slot="atlas_desktop" href="https://editions.theancientatlas.com/products/the-mammoth-portrait-mug?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=winter_mug&amp;utm_content=atlas_desktop" target="_blank" rel="noopener">
-      <img src="/img/editions/mammoth-portrait-mug.webp" alt="A woolly mammoth on a white ceramic mug" />
-      <span class="ed-bloom-title">Mammoth Portrait Mug</span>
-      <span class="ed-bloom-sub">Follow the curve of the tusk. You’ll find it again in the handle.</span>
-      <span class="ed-cta-full">See the mug · From $18 ↗</span>
-    </a>
-    <a class="mf-ed-strip mf-mug" data-slot="atlas_mobile" href="https://editions.theancientatlas.com/products/the-mammoth-portrait-mug?utm_source=atlas&amp;utm_medium=referral&amp;utm_campaign=winter_mug&amp;utm_content=atlas_mobile" target="_blank" rel="noopener">
-      <img src="/img/editions/mammoth-portrait-mug.webp" alt="Woolly mammoth on white ceramic" loading="lazy" />
-      <span class="mf-ed-t">
-        <span class="mf-ed-eb">The Editions</span>
-        <span class="mf-ed-ti">Mammoth Portrait Mug</span>
-        <span class="mf-ed-sb">White ceramic · From $18</span>
-      </span>
-      <span class="mf-ed-ar" aria-hidden="true">↗</span>
-    </a>
-  </template>
-  <!-- Editions — delicate shop strip -->
-  <a class="mf-ed-strip" href="https://editions.theancientatlas.com" target="_blank" rel="noopener">
-    <img src="/img/editions/mammoth-model.jpg" alt="Model wearing the Mammoth hoodie" loading="lazy" />
-    <span class="mf-ed-t">
-      <span class="mf-ed-eb">The Editions</span>
-      <span class="mf-ed-ti">Wear the deep past.</span>
-      <span class="mf-ed-sb">Sabertooth &amp; Mammoth, in gold · from $18</span>
-    </span>
-    <span class="mf-ed-ar" aria-hidden="true">→</span>
-  </a>
 
   <!-- Sticky filter chips + video feed -->
   <div class="mf-filter-bar" id="mf-filter-bar"></div>
