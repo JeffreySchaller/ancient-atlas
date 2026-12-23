@@ -58,11 +58,11 @@ assert.equal(accepted.commands().filter(c => c[0] === 'event').length, 2);
 for (const event of ['view_promotion', 'select_promotion']) {
   for (const slot of ['atlas_desktop', 'atlas_mobile']) {
     assert.equal(accepted.window.atlasAnalytics(event, slot), true);
-    const promotion = { promotion_id: 'winter_mug', promotion_name: 'Mammoth Portrait Mug', creative_slot: slot };
+    const promotion = { promotion_id: 'alignment_mug', promotion_name: 'Alignment Mug', creative_slot: slot };
     assert.deepEqual(structuredClone(accepted.commands().at(-1)), ['event', event, {
       send_to: 'G-LZSJ94PNP6',
       ...promotion,
-      items: [{ item_id: 'the-mammoth-portrait-mug', item_name: 'Mammoth Portrait Mug', ...promotion }]
+      items: [{ item_id: 'alignment-mug', item_name: 'Alignment Mug', ...promotion }]
     }]);
   }
   for (const invalid of ['other', 'atlas_mobile ', null, ['atlas_desktop']]) {

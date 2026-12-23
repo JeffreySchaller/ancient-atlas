@@ -39,11 +39,11 @@
       gtag('event', event, { send_to: id, video_id: value });
     } else if ((event === 'view_promotion' || event === 'select_promotion') &&
                (value === 'atlas_desktop' || value === 'atlas_mobile')) {
-      const promotion = { promotion_id: 'winter_mug', promotion_name: 'Mammoth Portrait Mug', creative_slot: value };
+      const promotion = { promotion_id: 'alignment_mug', promotion_name: 'Alignment Mug', creative_slot: value };
       gtag('event', event, {
         send_to: id,
         ...promotion,
-        items: [{ item_id: 'the-mammoth-portrait-mug', item_name: promotion.promotion_name, ...promotion }]
+        items: [{ item_id: 'alignment-mug', item_name: promotion.promotion_name, ...promotion }]
       });
       return true;
     }
