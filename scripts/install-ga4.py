@@ -7,7 +7,8 @@ def install():
     count = 0
     for path in (ROOT / 'public').rglob('*.html'):
         text = path.read_text(encoding='utf-8')
-        if SNIPPET in text or '</head>' not in text:
+        # The map pins a version so visitors pick up new consent behavior.
+        if 'src="/assets/js/analytics.js' in text or '</head>' not in text:
             continue
         path.write_text(text.replace('</head>', SNIPPET + '\n</head>', 1), encoding='utf-8')
         count += 1
